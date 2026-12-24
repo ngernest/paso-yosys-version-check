@@ -22,3 +22,9 @@ RUN yosys -Q -T -p 'help dffunmap'
 # This works, but it is missing the `-x` flag, which we need
 RUN yosys -Q -T -p 'help write_btor'
 
+# Check a few commands related to reading Verilog 
+RUN echo 'module foo; endmodule' > /tmp/foo.v
+RUN yosys -q -p 'read_verilog -sv /tmp/foo.v' && echo 'read_verilog -sv works!'
+RUN yosys -q -p 'read_verilog -I/tmp /tmp/foo.v' && echo 'read_verilog -I... works!'
+RUN yosys -q -p 'read_verilog /tmp/foo.v; hierarchy -top foo' && echo 'hierarchy -top works!'
+
